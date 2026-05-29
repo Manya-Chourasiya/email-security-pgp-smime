@@ -111,6 +111,19 @@ The .gitignore file prevents accidental upload of sensitive cryptographic materi
 | Base64      | Secure Message Encoding           |
 
 ---
+## Screenshots
+
+### Encryption & Email Transmission
+
+![Encryption Process](screenshots/encryption-process.png)
+
+### Decryption & Signature Verification
+
+![Decryption Verification](screenshots/decryption-verification.png)
+
+### Encrypted Email Received in Gmail
+
+---
 
 ## Learning Outcomes
 
