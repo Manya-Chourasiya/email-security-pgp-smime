@@ -1,56 +1,55 @@
-# Email Security Using PGP & S/MIME
+# PGP Email Security System
 
-A cybersecurity-focused project demonstrating secure email communication using PGP (Pretty Good Privacy) and S/MIME (Secure/Multipurpose Internet Mail Extensions).
+A cybersecurity-focused project demonstrating secure email communication using PGP (Pretty Good Privacy).
 
-This project implements both:
-- Tool-based encryption/decryption
-- Code-based simulation using Python and cryptographic concepts
+The project implements encryption, decryption, digital signatures, authentication, and secure message transmission using public-key cryptography.
+
+---
+
+## Note
+
+This repository contains the PGP implementation developed as part of an academic Email Security project.
+
+The complete course project also included an S/MIME implementation, which is maintained separately.
 
 ---
 
 ## Features
 
-### PGP Implementation
-- RSA Key Generation
-- Email Encryption & Decryption
-- Digital Signatures
-- Sender Authentication
-- Integrity Verification
-- Base64 Encoded Secure Transmission
-
-### S/MIME Implementation
-- X.509 Certificate-Based Encryption
-- Digital Signing
-- Secure Email Transmission
-- OpenSSL-Based Verification
-- Certificate Authority Trust Model
+* RSA Key Generation
+* Email Encryption & Decryption
+* Digital Signatures
+* Sender Authentication
+* Integrity Verification
+* Hybrid Encryption Model
+* AES-256 GCM Encryption
+* Base64 Encoded Secure Transmission
 
 ---
 
 ## Technologies Used
 
-- Python
-- OpenSSL
-- GnuPG
-- Kleopatra
-- Thunderbird
-- RSA Cryptography
-- AES-256 GCM
-- SHA-256
-- SMTP over TLS
+* Python
+* GnuPG
+* Kleopatra
+* RSA Cryptography
+* AES-256 GCM
+* SHA-256
+* SMTP
+* Public Key Infrastructure Concepts
 
 ---
 
 ## Concepts Demonstrated
 
-- Public Key Cryptography
-- Hybrid Encryption
-- Authentication
-- Confidentiality
-- Integrity Verification
-- Digital Signatures
-- Certificate-Based Security
-- Email Security Protocols
+* Public Key Cryptography
+* Hybrid Encryption
+* Authentication
+* Confidentiality
+* Integrity Verification
+* Digital Signatures
+* Secure Email Communication
+* Cryptographic Key Management
 
 ---
 
@@ -58,48 +57,82 @@ This project implements both:
 
 ```bash
 key_generation.py          # RSA key generation
-pgp_send_mail.py           # Encrypt and send secure email
+pgp_send_mail.py           # Encrypt, sign and send email
 pgp_receive_decrypt.py     # Decrypt and verify email
-Project_Report.pdf         # Complete project documentation
-.gitignore                 # Prevents sensitive files from uploading
+Project_Report.pdf         # Project documentation
+.gitignore                 # Excludes sensitive files
 ```
 
 ---
 
 ## Security Note
 
-Private RSA keys and PEM certificate files are intentionally excluded from this repository for security reasons.
+Private RSA keys and PEM files are intentionally excluded from this repository for security reasons.
 
-Generate your own keys before running the project.
+Generate your own RSA key pairs before running the project.
+
+The .gitignore file prevents accidental upload of sensitive cryptographic material.
 
 ---
 
 ## How It Works
 
-### PGP Workflow
-1. Generate RSA Key Pairs
-2. Encrypt message using receiver public key
-3. Sign message using sender private key
-4. Send encrypted email
-5. Receiver decrypts and verifies signature
+### Key Generation
 
-### S/MIME Workflow
-1. Generate/Import X.509 Certificates
-2. Sign email using sender certificate
-3. Encrypt email using receiver certificate
-4. Send via SMTP
-5. Receiver decrypts and verifies authenticity
+1. Generate RSA public and private key pairs.
+2. Share public keys with communication partners.
+3. Keep private keys secure.
+
+### Sender Workflow
+
+1. Generate a random AES-256 session key.
+2. Encrypt the message using AES-GCM.
+3. Encrypt the AES key using the receiver's RSA public key.
+4. Sign the encrypted message using the sender's RSA private key.
+5. Send the encrypted packet.
+
+### Receiver Workflow
+
+1. Receive encrypted message.
+2. Decrypt AES session key using receiver private key.
+3. Verify sender signature using sender public key.
+4. Decrypt message using recovered AES key.
+5. Display original plaintext.
+
+---
+
+## Cryptographic Algorithms Used
+
+| Algorithm   | Purpose                           |
+| ----------- | --------------------------------- |
+| RSA-2048    | Key Exchange & Digital Signatures |
+| AES-256 GCM | Message Encryption                |
+| SHA-256     | Signature Hashing                 |
+| Base64      | Secure Message Encoding           |
 
 ---
 
 ## Learning Outcomes
 
 This project helped in understanding:
-- Real-world email security mechanisms
-- Practical cryptography implementation
-- PGP vs S/MIME trust models
-- Secure communication protocols
-- Encryption and digital signature workflows
+
+* Practical implementation of PGP
+* Secure email communication
+* Hybrid cryptographic systems
+* Encryption and decryption workflows
+* Digital signatures and authentication
+* Real-world cybersecurity practices
+* Cryptographic key management
+
+---
+
+## Future Enhancements
+
+* GUI-based PGP client
+* Automated key exchange
+* Multi-user support
+* Secure contact management
+* Email client integration
 
 ---
 
