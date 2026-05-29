@@ -123,7 +123,7 @@ The .gitignore file prevents accidental upload of sensitive cryptographic materi
 
 ### Encrypted Email Received in Gmail
 
----
+![Encrypted Email](screenshots/encrypted-email-gmail.png)
 
 ## Learning Outcomes
 
